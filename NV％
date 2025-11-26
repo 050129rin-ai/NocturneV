@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nocturne V | OFFICIAL WEBSITE</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        montserrat: ['"Montserrat"', 'sans-serif'],
+                        cinzel: ['"Cinzel"', 'serif'], // Elegant font for titles
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#05040a',
+                            surface: '#0f0e16',
+                            primary: '#8b5cf6', // Violet
+                            secondary: '#6366f1', // Indigo
+                            gold: '#fbbf24', // Accent gold
+                            text: '#f3f4f6',
+                            muted: '#9ca3af'
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1.2s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(139, 92, 246, 0.2)' },
+                            '100%': { boxShadow: '0 0 20px rgba(139, 92, 246, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #05040a;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        /* Elegant Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0e16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4c1d95;
+            border-radius: 3px;
+        }
+        
+        .hero-bg {
+            /* Starry night or mysterious atmosphere */
+            background: linear-gradient(to bottom, rgba(5,4,10,0.3), rgba(5,4,10,1)), 
+                        url('https://images.unsplash.com/photo-1532767153582-b1a0e5145009?q=80&w=2068&auto=format&fit=crop') no-repeat center center/cover;
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8b5cf6, transparent);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-purple-900 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-brand-bg/80 backdrop-blur-md border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="font-cinzel font-bold text-2xl tracking-widest text-white hover:text-brand-primary transition-colors">
+                        NOCTURNE <span class="text-brand-primary">V</span>
+                    </a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-10">
+                        <a href="#news" class="font-montserrat text-xs tracking-[0.2em] hover:text-brand-primary transition-colors">NEWS</a>
+                        <a href="#about" class="font-montserrat text-xs tracking-[0.2em] hover:text-brand-primary transition-colors">ABOUT</a>
+                        <a href="#member" class="font-montserrat text-xs tracking-[0.2em] hover:text-brand-primary transition-colors">MEMBER</a>
+                        <a href="#discography" class="font-montserrat text-xs tracking-[0.2em] hover:text-brand-primary transition-colors">DISCOGRAPHY</a>
+                        <a href="#live" class="font-montserrat text-xs tracking-[0.2em] hover:text-brand-primary transition-colors">LIVE</a>
+                    </div>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="text-gray-400 hover:text-white p-2">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-brand-surface border-t border-white/5 absolute w-full" id="mobile-menu">
+            <div class="px-4 pt-4 pb-6 space-y-2 text-center">
+                <a href="#news" class="block py-3 text-sm tracking-widest hover:bg-white/5">NEWS</a>
+                <a href="#about" class="block py-3 text-sm tracking-widest hover:bg-white/5">ABOUT</a>
+                <a href="#member" class="block py-3 text-sm tracking-widest hover:bg-white/5">MEMBER</a>
+                <a href="#discography" class="block py-3 text-sm tracking-widest hover:bg-white/5">DISCOGRAPHY</a>
+                <a href="#live" class="block py-3 text-sm tracking-widest hover:bg-white/5">LIVE</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="top" class="relative h-screen flex items-center justify-center hero-bg">
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-bg via-transparent to-black/40"></div>
+        
+        <div class="text-center z-10 px-4 animate-fade-in relative">
+            <div class="mb-6 opacity-80 animate-float">
+                <i class="fas fa-moon text-4xl text-brand-primary/80"></i>
+            </div>
+            <h1 class="font-cinzel font-bold text-5xl md:text-8xl tracking-[0.1em] mb-4 text-white text-glow">
+                NOCTURNE <span class="text-brand-primary">V</span>
+            </h1>
+            <p class="font-montserrat text-brand-muted text-sm md:text-base tracking-[0.4em] uppercase mb-12">
+                Melody in the Silence
+            </p>
+            
+            <!-- Latest News Badge -->
+            <a href="#discography" class="inline-flex items-center gap-3 bg-white/5 backdrop-blur-sm border border-white/10 px-6 py-3 rounded-full hover:bg-white/10 transition-all group">
+                <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
+                <span class="font-montserrat text-xs tracking-widest">LATEST: 1st EP "Midnight Prologue" OUT NOW</span>
+                <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+            </a>
+        </div>
+        
+        <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50">
+            <span class="text-[10px] tracking-widest block mb-2">SCROLL</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-white to-transparent mx-auto"></div>
+        </div>
+    </header>
+
+    <!-- NEWS -->
+    <section id="news" class="py-24 bg-brand-bg relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center">
+                <h2 class="font-cinzel text-3xl md:text-4xl text-white section-title">NEWS</h2>
+            </div>
+            
+            <div class="mt-12 space-y-6">
+                <!-- News Item -->
+                <article class="group flex flex-col md:flex-row gap-6 border-b border-white/5 pb-6 hover:border-brand-primary/50 transition-colors">
+                    <div class="md:w-32 flex-shrink-0">
+                        <time class="font-montserrat text-sm text-brand-muted">2025.05.20</time>
+                    </div>
+                    <div class="flex-grow">
+                        <span class="inline-block px-2 py-0.5 text-[10px] border border-brand-primary text-brand-primary mb-2">RELEASE</span>
+                        <h3 class="text-lg font-medium group-hover:text-brand-primary transition-colors">
+                            <a href="#">セルフタイトル曲「Nocturne V」MV公開 & 配信スタート</a>
+                        </h3>
+                    </div>
+                </article>
+
+                <!-- News Item -->
+                <article class="group flex flex-col md:flex-row gap-6 border-b border-white/5 pb-6 hover:border-brand-primary/50 transition-colors">
+                    <div class="md:w-32 flex-shrink-0">
+                        <time class="font-montserrat text-sm text-brand-muted">2025.04.10</time>
+                    </div>
+                    <div class="flex-grow">
+                        <span class="inline-block px-2 py-0.5 text-[10px] border border-brand-gold text-brand-gold mb-2">EVENT</span>
+                        <h3 class="text-lg font-medium group-hover:text-brand-gold transition-colors">
+                            <a href="#">デビュー記念ショーケース「First Night」開催決定</a>
+                        </h3>
+                    </div>
+                </article>
+
+                <!-- News Item -->
+                <article class="group flex flex-col md:flex-row gap-6 border-b border-white/5 pb-6 hover:border-brand-primary/50 transition-colors">
+                    <div class="md:w-32 flex-shrink-0">
+                        <time class="font-montserrat text-sm text-brand-muted">2025.04.01</time>
+                    </div>
+                    <div class="flex-grow">
+                        <span class="inline-block px-2 py-0.5 text-[10px] border border-gray-500 text-gray-400 mb-2">INFO</span>
+                        <h3 class="text-lg font-medium group-hover:text-white transition-colors">
+                            <a href="#">Nocturne V 公式ファンクラブ「Starlight」入会受付開始</a>
+                        </h3>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="font-montserrat text-xs tracking-widest text-brand-muted hover:text-white transition-colors border-b border-transparent hover:border-white pb-1">VIEW ALL NEWS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMBER -->
+    <section id="member" class="py-24 bg-gradient-to-b from-brand-bg to-brand-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-3xl md:text-4xl text-white section-title">MEMBERS</h2>
+                <p class="font-montserrat text-xs tracking-widest text-brand-muted mt-4">5 VOICES, ONE HARMONY</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <!-- Member 1 -->
+                <div class="group relative h-[400px] md:h-[500px] overflow-hidden rounded-sm cursor-pointer">
+                    <div class="absolute inset-0 bg-gray-800 flex items-center justify-center">
+                         <i class="fas fa-user text-6xl text-gray-700"></i>
+                    </div>
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-primary/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h3 class="font-cinzel text-2xl font-bold">REN</h3>
+                        <p class="font-montserrat text-[10px] tracking-widest uppercase mb-2">Leader / Main Vocal</p>
+                        <p class="text-xs text-gray-200 line-clamp-3">圧倒的な歌唱力とカリスマ性で夜を支配する絶対的エース。</p>
+                    </div>
+                    <!-- Name Tag (Always Visible) -->
+                    <div class="absolute bottom-6 left-6 group-hover:opacity-0 transition-opacity duration-300">
+                        <h3 class="font-cinzel text-xl font-bold text-white tracking-wider">REN</h3>
+                    </div>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="group relative h-[400px] md:h-[500px] overflow-hidden rounded-sm cursor-pointer">
+                    <div class="absolute inset-0 bg-gray-800 flex items-center justify-center">
+                         <i class="fas fa-user text-6xl text-gray-700"></i>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-600/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h3 class="font-cinzel text-2xl font-bold">KAI</h3>
+                        <p class="font-montserrat text-[10px] tracking-widest uppercase mb-2">Rapper</p>
+                        <p class="text-xs text-gray-200">静寂を切り裂く鋭いフロウ。クールなリリシスト。</p>
+                    </div>
+                    <div class="absolute bottom-6 left-6 group-hover:opacity-0 transition-opacity duration-300">
+                        <h3 class="font-cinzel text-xl font-bold text-white tracking-wider">KAI</h3>
+                    </div>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="group relative h-[400px] md:h-[500px] overflow-hidden rounded-sm cursor-pointer">
+                    <div class="absolute inset-0 bg-gray-800 flex items-center justify-center">
+                         <i class="fas fa-user text-6xl text-gray-700"></i>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-green-600/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h3 class="font-cinzel text-2xl font-bold">HARUTO</h3>
+                        <p class="font-montserrat text-[10px] tracking-widest uppercase mb-2">Performer</p>
+                        <p class="text-xs text-gray-200">月明かりの下で舞うような、しなやかなダンスの使い手。</p>
+                    </div>
+                    <div class="absolute bottom-6 left-6 group-hover:opacity-0 transition-opacity duration-300">
+                        <h3 class="font-cinzel text-xl font-bold text-white tracking-wider">HARUTO</h3>
+                    </div>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="group relative h-[400px] md:h-[500px] overflow-hidden rounded-sm cursor-pointer">
+                    <div class="absolute inset-0 bg-gray-800 flex items-center justify-center">
+                         <i class="fas fa-user text-6xl text-gray-700"></i>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-yellow-500/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h3 class="font-cinzel text-2xl font-bold">YUMA</h3>
+                        <p class="font-montserrat text-[10px] tracking-widest uppercase mb-2">Vocal / Mood Maker</p>
+                        <p class="text-xs text-gray-200">暗闇を照らす陽光のような存在。グループの太陽。</p>
+                    </div>
+                    <div class="absolute bottom-6 left-6 group-hover:opacity-0 transition-opacity duration-300">
+                        <h3 class="font-cinzel text-xl font-bold text-white tracking-wider">YUMA</h3>
+                    </div>
+                </div>
+
+                <!-- Member 5 -->
+                <div class="group relative h-[400px] md:h-[500px] overflow-hidden rounded-sm cursor-pointer">
+                    <div class="absolute inset-0 bg-gray-800 flex items-center justify-center">
+                         <i class="fas fa-user text-6xl text-gray-700"></i>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-purple-800/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h3 class="font-cinzel text-2xl font-bold">SORA</h3>
+                        <p class="font-montserrat text-[10px] tracking-widest uppercase mb-2">Visual / Youngest</p>
+                        <p class="text-xs text-gray-200">ミステリアスな瞳を持つ最年少。Nocturne Vの美学。</p>
+                    </div>
+                    <div class="absolute bottom-6 left-6 group-hover:opacity-0 transition-opacity duration-300">
+                        <h3 class="font-cinzel text-xl font-bold text-white tracking-wider">SORA</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DISCOGRAPHY -->
+    <section id="discography" class="py-24 bg-brand-surface">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-end justify-between mb-16">
+                <div>
+                    <h2 class="font-cinzel text-3xl md:text-4xl text-white mb-2">DISCOGRAPHY</h2>
+                    <div class="h-1 w-20 bg-brand-primary"></div>
+                </div>
+                <a href="#" class="hidden md:block font-montserrat text-xs tracking-widest hover:text-brand-primary mt-4 md:mt-0">VIEW ALL RELEASES</a>
+            </div>
+
+            <!-- Featured Release -->
+            <div class="flex flex-col md:flex-row gap-12 items-center mb-24">
+                <div class="w-full md:w-1/2 relative group">
+                    <div class="aspect-square bg-gradient-to-tr from-brand-primary to-black border border-white/10 flex items-center justify-center shadow-2xl shadow-brand-primary/20 relative overflow-hidden">
+                         <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1514525253440-b393452e8d26?q=80&w=1000&auto=format&fit=crop')] opacity-40 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"></div>
+                         <div class="relative z-10 text-center">
+                             <h3 class="font-cinzel text-4xl font-bold text-white mb-2 tracking-widest">NOCTURNE <span class="text-brand-primary">V</span></h3>
+                             <p class="font-montserrat text-xs tracking-[0.5em] text-gray-300">THE 1ST EP</p>
+                         </div>
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 border border-brand-primary/30 -z-10 hidden md:block"></div>
+                    <div class="absolute -top-6 -left-6 w-32 h-32 border border-white/5 -z-10 hidden md:block"></div>
+                </div>
+                <div class="w-full md:w-1/2 space-y-8">
+                    <div>
+                        <span class="text-brand-primary font-montserrat text-xs tracking-widest font-bold">LATEST RELEASE</span>
+                        <h3 class="text-3xl font-bold mt-2 mb-4">Nocturne V</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            グループ名を冠したデビューEP。夜の静寂（しじま）と情熱を表現した表題曲「Nocturne V」をはじめ、
+                            メンバーの個性が交錯する5曲を収録。僕たちの物語は、ここから始まる。
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs rounded-full">R&B</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs rounded-full">DANCE</span>
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-xs rounded-full">BALLAD</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3 group cursor-pointer hover:bg-white/5 px-2 transition">
+                            <div class="flex items-center gap-4">
+                                <span class="text-brand-muted font-cinzel text-sm">01</span>
+                                <span class="font-medium group-hover:text-brand-primary transition">Nocturne V</span>
+                            </div>
+                            <i class="fas fa-play text-xs text-brand-muted"></i>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3 group cursor-pointer hover:bg-white/5 px-2 transition">
+                            <div class="flex items-center gap-4">
+                                <span class="text-brand-muted font-cinzel text-sm">02</span>
+                                <span class="font-medium group-hover:text-brand-primary transition">Moonlight Theory</span>
+                            </div>
+                             <i class="fas fa-play text-xs text-brand-muted"></i>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3 group cursor-pointer hover:bg-white/5 px-2 transition">
+                            <div class="flex items-center gap-4">
+                                <span class="text-brand-muted font-cinzel text-sm">03</span>
+                                <span class="font-medium group-hover:text-brand-primary transition">Silence (Interlude)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex gap-4">
+                        <a href="#" class="flex-1 bg-white text-black py-3 text-center font-montserrat text-sm font-bold tracking-widest hover:bg-brand-primary hover:text-white transition-colors">
+                            STREAMING
+                        </a>
+                        <a href="#" class="flex-1 border border-white text-white py-3 text-center font-montserrat text-sm font-bold tracking-widest hover:bg-white hover:text-black transition-colors">
+                            MUSIC VIDEO
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE / TICKET -->
+    <section id="live" class="py-24 bg-brand-bg relative overflow-hidden">
+        <!-- Background Blur -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-primary/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
+        
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-3xl md:text-4xl text-white section-title">LIVE & EVENTS</h2>
+            </div>
+
+            <div class="grid gap-6">
+                <!-- Event 1 -->
+                <div class="bg-brand-surface border border-white/5 p-8 md:p-10 flex flex-col md:flex-row gap-8 items-center md:items-start hover:border-brand-primary/30 transition-all duration-300 shadow-lg shadow-black/50">
+                    <div class="md:w-24 flex flex-col items-center justify-center text-center border border-brand-primary/30 p-4 rounded bg-brand-bg">
+                        <span class="text-xs font-montserrat text-brand-primary block mb-1">MAY</span>
+                        <span class="text-3xl font-cinzel font-bold text-white">25</span>
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <span class="inline-block bg-brand-primary text-white text-[10px] px-2 py-0.5 mb-3 tracking-widest">SHOWCASE</span>
+                        <h3 class="text-2xl font-bold mb-3">Nocturne V Debut Showcase "First Night"</h3>
+                        <p class="text-sm text-gray-400 mb-4 flex items-center justify-center md:justify-start gap-4">
+                            <span><i class="fas fa-map-marker-alt mr-2"></i>Zepp Haneda (TOKYO)</span>
+                            <span><i class="far fa-clock mr-2"></i>18:00 OPEN / 19:00 START</span>
+                        </p>
+                    </div>
+                    <div class="md:self-center">
+                        <a href="#" class="inline-block border border-white/30 px-8 py-3 text-xs tracking-widest hover:bg-white hover:text-black transition-colors">TICKET</a>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="bg-brand-surface border border-white/5 p-6 flex flex-col md:flex-row gap-6 items-center md:items-start hover:border-brand-primary/30 transition-all duration-300">
+                    <div class="md:w-24 text-center py-2">
+                        <span class="text-xs font-montserrat text-gray-500 block mb-1">JUN</span>
+                        <span class="text-2xl font-cinzel font-bold text-gray-400">10</span>
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <span class="inline-block border border-gray-600 text-gray-400 text-[10px] px-2 py-0.5 mb-2 tracking-widest">MEDIA</span>
+                        <h3 class="text-lg font-bold">FMラジオ「Midnight Lounge」ゲスト出演</h3>
+                        <p class="text-xs text-gray-500 mt-1">TOKYO FM / 25:00 - 26:00 O.A</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+                <div class="mb-8 md:mb-0 text-center md:text-left">
+                    <h2 class="font-cinzel text-2xl font-bold tracking-widest text-white mb-2">NOCTURNE <span class="text-brand-primary">V</span></h2>
+                    <p class="font-montserrat text-[10px] text-gray-500 tracking-[0.3em]">OFFICIAL WEBSITE</p>
+                </div>
+                
+                <div class="flex gap-8">
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-gray-400 hover:text-brand-primary hover:border-brand-primary transition-all">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-gray-400 hover:text-brand-primary hover:border-brand-primary transition-all">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-gray-400 hover:text-brand-primary hover:border-brand-primary transition-all">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-gray-400 hover:text-brand-primary hover:border-brand-primary transition-all">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex gap-6 text-[10px] font-montserrat text-gray-500 tracking-wider">
+                    <a href="#" class="hover:text-white transition-colors">NEWS</a>
+                    <a href="#" class="hover:text-white transition-colors">ABOUT</a>
+                    <a href="#" class="hover:text-white transition-colors">CONTACT</a>
+                </div>
+                <p class="text-[10px] font-montserrat text-gray-600 tracking-wider">
+                    &copy; 2025 Nocturne V Project. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const navbar = document.getElementById('navbar');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            // Toggle background color for better visibility when menu is open
+            if (!menu.classList.contains('hidden')) {
+                navbar.classList.add('bg-brand-surface');
+            } else {
+                navbar.classList.remove('bg-brand-surface');
+            }
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-brand-bg/95', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-brand-bg/95', 'shadow-lg');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                    entry.target.style.opacity = '1';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.style.opacity = '0';
+            el.classList.add('transition-opacity', 'duration-1000');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
